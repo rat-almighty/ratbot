@@ -1,5 +1,6 @@
 __all__ = ["app", "start"]
 
+
 __author__ = "Ernie Serrano"
 __license__ = "MIT"
 __version__ = "0.1.0"
@@ -19,6 +20,7 @@ from discord.utils import setup_logging
 import ratcore as rc
 from ratcore import Message
 from ratcore import get_plugins
+from ratcore import when_mentioned_or
 
 from .model import YamlModel
 from .paths import CONFIG_DIRECTORY
@@ -34,6 +36,12 @@ class Tokens(YamlModel):
 
     main: Token
     devel: Token | None = None
+
+
+class RootConfig:
+    __model_path__: ClassVar[Path] = CONFIG_DIRECTORY / "config.yaml"
+
+    prefixes: tuple[str, ...] = ("r.", "rat ")
 
 
 @app.command
@@ -65,7 +73,8 @@ def start() -> None:
     intents.messages = True
     intents.message_content = True
 
-    client = rc.Bot(("r.", "rat "), intents=intents)
+    conf = RootConfig()
+    client = rc.Bot(when_mentioned_or(*conf.prefixes), intents=intents)
 
     plugins_loaded = False
 

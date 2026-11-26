@@ -13,6 +13,7 @@ __all__ = [
     "hybrid_command",
     "is_owner",
     "text_command",
+    "when_mentioned_or",
 ]
 
 import sys
@@ -25,14 +26,15 @@ from discord import Intents
 from discord import Interaction
 from discord import Message
 from discord.app_commands import command
-from discord.ext.commands import CheckFailure
-from discord.ext.commands import Cog
-from discord.ext.commands import CommandInvokeError
-from discord.ext.commands import command as text_command
-from discord.ext.commands import hybrid_command
-from discord.ext.commands import is_owner
 
 from .bot import Bot
+from .commands import CheckFailure
+from .commands import Cog
+from .commands import CommandInvokeError
+from .commands import hybrid_command
+from .commands import is_owner
+from .commands import text_command
+from .commands import when_mentioned_or
 from .context import Context as ContextABC
 
 type Context = ContextABC[Bot]
