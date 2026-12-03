@@ -1,7 +1,7 @@
 __all__ = ["app", "start"]
 
 
-__author__ = "Ernie Serrano"
+__author__ = "Erni Izdebski"
 __license__ = "MIT"
 __version__ = "0.1.0"
 
